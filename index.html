@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#101c2d">
+<title>MED LEARN Academy</title>
+<style>
+:root{
+ --bg:#101827;--panel:#19263a;--panel2:#213149;
+ --blue:#39a9ff;--cyan:#42d5d0;--white:#f4f7fc;
+ --muted:#9cacc2;--green:#42d69b;--red:#ff6c78;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{padding:23px 20px;background:linear-gradient(130deg,#153e66,#15243c)}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:13px;letter-spacing:3px;color:#9bd8ff;font-weight:800}
+h1{font-size:30px;margin:12px 0 5px}
+header p{color:#c5d7e8;font-size:13px}
+.container{max-width:1000px;margin:auto;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-2px}
+.stat,.card{background:var(--panel);border:1px solid #2a3b54;border-radius:15px;padding:15px}
+.stat strong{display:block;font-size:23px;color:var(--cyan)}
+.stat small{color:var(--muted)}
+.section-title{font-size:19px;margin:25px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{cursor:pointer;transition:.2s}
+.card:active{transform:scale(.98)}
+.card .emoji{font-size:29px}
+.card h3{font-size:16px;margin:10px 0 5px}
+.card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.tag{display:inline-block;font-size:10px;padding:5px 9px;
+ border-radius:20px;background:#183d58;color:#8bd6ff;margin-top:10px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:15px 0}
+.tab{border:1px solid #34445a;border-radius:10px;background:var(--panel);
+ color:#bdc9da;padding:11px 15px;white-space:nowrap;cursor:pointer}
+.tab.active{background:#197ac0;color:white;border-color:#197ac0}
+button{cursor:pointer;font-family:inherit}
+.primary{background:#218dd7;border:0;color:white;padding:13px 20px;
+ border-radius:10px;font-weight:700}
+.secondary{background:#293a53;color:white;border:1px solid #42536b;
+ padding:12px 17px;border-radius:10px}
+.back{background:none;color:#8ccfff;border:0;padding:10px 0;font-size:14px}
+.lesson-list{display:grid;gap:9px}
+.lesson-item{background:var(--panel);border:1px solid #30415a;
+ padding:15px;border-radius:12px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.lesson-num{background:#25466b;color:#80ceff;border-radius:9px;
+ padding:10px;font-weight:bold}
+.lesson-item small{color:var(--muted)}
+.lesson-item .check{margin-left:auto;color:var(--green)}
+.panel{background:var(--panel);border:1px solid #30415a;
+ border-radius:15px;padding:18px;margin:12px 0}
+h2{font-size:23px;margin:12px 0}
+h3{font-size:16px}
+p{line-height:1.7}
+.explain{font-size:14px;color:#d3deeb;line-height:1.85}
+.burmese{color:#b9d9ef;font-size:14px;line-height:1.9}
+.key{border-left:3px solid var(--cyan);padding:10px 13px;
+ background:#142e3b;border-radius:4px;font-size:13px;line-height:1.7}
+.wave{width:100%;background:#0b1d21;border-radius:12px;margin:12px 0}
+.option{display:block;width:100%;text-align:left;padding:14px;
+ border-radius:10px;border:1px solid #42536b;background:#22334b;
+ color:white;margin:9px 0;font-size:14px}
+.option.correct{border-color:var(--green);background:#164b3c}
+.option.wrong{border-color:var(--red);background:#532b38}
+.progress{height:7px;background:#35465c;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:var(--cyan);width:0}
+footer{text-align:center;padding:30px;color:#7e91a8;font-size:11px}
+.hide{display:none!important}
+input{max-width:100%}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .lesson-list{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">MEDICAL EDUCATION</div>
+  <div style="color:#a8d9ff;font-size:12px">V 1.0</div>
+ </div>
+ <h1>MED LEARN</h1>
+ <p>ECG & Radiology Learning Academy</p>
+ <p>Learn • Interpret • Practice • Improve</p>
+</header>
+
+<main class="container">
+<section id="home">
+ <div class="stats">
+  <div class="stat"><strong id="done">0</strong><small>Lessons completed</small></div>
+  <div class="stat"><strong id="score">0</strong><small>Quiz points</small></div>
+  <div class="stat"><strong id="percent">0%</strong><small>Progress</small></div>
+ </div>
+ <h2 class="section-title">Your Learning Center</h2>
+ <div class="grid">
+  <div class="card" onclick="showCategory('ecg')">
+   <div class="emoji">❤️</div>
+   <h3>ECG Academy</h3>
+   <p>Basic to advanced electrocardiography.</p>
+   <span class="tag">10 LESSONS</span>
+  </div>
+  <div class="card" onclick="showCategory('cxr')">
+   <div class="emoji">🩻</div>
+   <h3>Radiology Academy</h3>
+   <p>Chest X-ray systematic interpretation.</p>
+   <span class="tag">10 LESSONS</span>
+  </div>
+  <div class="card" onclick="startQuiz('ecg')">
+   <div class="emoji">📈</div>
+   <h3>ECG Quiz</h3>
+   <p>Test your ECG knowledge.</p>
+   <span class="tag">TEST YOURSELF</span>
+  </div>
+  <div class="card" onclick="startQuiz('cxr')">
+   <div class="emoji">🔍</div>
+   <h3>Radiology Quiz</h3>
+   <p>Practice clinical reasoning.</p>
+   <span class="tag">TEST YOURSELF</span>
+  </div>
+  <div class="card" onclick="practice()">
+   <div class="emoji">🧠</div>
+   <h3>Daily Challenge</h3>
+   <p>Random clinical questions.</p>
+   <span class="tag">DAILY PRACTICE</span>
+  </div>
+  <div class="card" onclick="showProgress()">
+   <div class="emoji">🏆</div>
+   <h3>My Progress</h3>
+   <p>Review your learning journey.</p>
+   <span class="tag">MY RECORD</span>
+  </div>
+ </div>
+ <h2 class="section-title">Today's Learning</h2>
+ <div class="panel">
+  <h3>🎯 5-Minute Medical Practice</h3>
+  <p class="explain">Choose a lesson, understand the key concept, then test yourself with a question.</p>
+  <button class="primary" onclick="showCategory('ecg')">Start Learning →</button>
+ </div>
+</section>
+
+<section id="category" class="hide">
+ <button class="back" onclick="goHome()">← Home</button>
+ <h2 id="catTitle"></h2>
+ <p class="burmese" id="catDesc"></p>
+ <div class="progress"><div id="catProgress"></div></div>
+ <div class="lesson-list" id="lessonList"></div>
+</section>
+
+<section id="lesson" class="hide">
+ <button class="back" onclick="backCategory()">← Lessons</button>
+ <div class="tag" id="lessonTag"></div>
+ <h2 id="lessonTitle"></h2>
+ <div class="panel">
+  <div id="lessonImage"></div>
+  <h3>Learning Objectives</h3>
+  <p class="explain" id="objective"></p>
+ </div>
+ <div class="panel">
+  <h3>📖 Medical Explanation</h3>
+  <p class="explain" id="medical"></p>
+  <h3>မြန်မာလို ရှင်းလင်းချက်</h3>
+  <p class="burmese" id="burmese"></p>
+ </div>
+ <div class="panel">
+  <h3>💡 Clinical Pearl</h3>
+  <div class="key" id="pearl"></div>
+ </div>
+ <button class="primary" style="width:100%" onclick="completeLesson()">✓ Mark as Completed</button>
+</section>
+
+<section id="quiz" class="hide">
+ <button class="back" onclick="goHome()">← Home</button>
+ <h2 id="quizTitle">Knowledge Test</h2>
+ <div class="progress"><div id="quizProgress"></div></div>
+ <p id="quizCount" class="burmese"></p>
+ <div class="panel">
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div id="feedback" class="key hide"></div>
+  <button id="next" class="primary hide" onclick="nextQuestion()">Next Question →</button>
+ </div>
+</section>
+
+<section id="result" class="hide">
+ <div class="panel" style="text-align:center;padding:35px">
+  <div style="font-size:55px">🏆</div>
+  <h2>Quiz Completed!</h2>
+  <h1 id="finalScore" style="color:var(--cyan);font-size:45px"></h1>
+  <p id="finalMessage" class="burmese"></p>
+  <button class="primary" onclick="goHome()">Back to Home</button>
+ </div>
+</section>
+
+<section id="progressPage" class="hide">
+ <button class="back" onclick="goHome()">← Home</button>
+ <h2>My Learning Progress</h2>
+ <div class="panel">
+  <h3>ECG Lessons</h3>
+  <p id="ecgProgressText" class="burmese"></p>
+  <div class="progress"><div id="ecgProgressBar"></div></div>
+  <h3>Radiology Lessons</h3>
+  <p id="cxrProgressText" class="burmese"></p>
+  <div class="progress"><div id="cxrProgressBar"></div></div>
+  <p id="totalScore" class="burmese"></p>
+  <button class="secondary" onclick="resetProgress()">Reset Progress</button>
+ </div>
+</section>
+</main>
+
+<footer>
+ MED LEARN ACADEMY • EDUCATIONAL PURPOSE ONLY<br>
+ Clinical decisions require full patient assessment and current guidelines.
+</footer>
+
+<script>
+const ecg=[
+["Introduction to ECG","ECG records the electrical activity of the heart using surface electrodes. It helps evaluate heart rate, rhythm, conduction and myocardial changes.","ECG ဆိုတာ နှလုံးရဲ့ လျှပ်စစ်လှုပ်ရှားမှုကို အရေပြားပေါ်က electrode တွေကတစ်ဆင့် မှတ်တမ်းတင်တာဖြစ်တယ်။ နှလုံးခုန်နှုန်း၊ စည်းချက်နဲ့ conduction ပြဿနာတွေကို လေ့လာနိုင်တယ်။","A 12-lead ECG provides 12 different electrical views of cardiac activity.","Understand the purpose and standard 12-lead ECG."],
+["Cardiac Conduction System","The electrical impulse normally begins at the sinoatrial (SA) node, travels through the atria, AV node, His bundle, bundle branches and Purkinje fibres.","ပုံမှန်နှလုံးခုန်စေတဲ့ လျှပ်စစ်အချက်ပြမှုဟာ SA node က စတင်ပြီး AV node၊ His bundle နဲ့ Purkinje fibres တွေကို ဖြတ်သန်းတယ်။","The AV node creates a physiological delay that allows ventricular filling.","Identify the normal conduction pathway."],
+["ECG Paper & Calibration","Standard paper speed is 25 mm/s and standard gain is 10 mm/mV. One small horizontal square represents 0.04 seconds. One large square represents 0.20 seconds.","ECG စက္ကူမှာ ပုံမှန် speed က 25 mm/s ဖြစ်တယ်။ အကွက်သေးတစ်ကွက်ဟာ 0.04 seconds ဖြစ်ပြီး အကွက်ကြီးတစ်ကွက်က 0.20 seconds ဖြစ်တယ်။","Always check paper speed and calibration before interpretation.","Know the ECG grid and standard calibration."],
+["P Wave","The P wave represents atrial depolarization. It is normally upright in lead II and usually less than 120 ms in duration.","P wave ဟာ နှလုံးအပေါ်ခန်းတွေရဲ့ လျှပ်စစ်လှုပ်ရှားမှုကို ပြတယ်။ Lead II မှာ ပုံမှန်အားဖြင့် အပေါ်ဘက်ကို ဦးတည်တယ်။","A P wave before each QRS with consistent morphology supports sinus rhythm.","Recognize atrial depolarization."],
+["PR Interval","The PR interval is measured from the beginning of the P wave to the beginning of the QRS complex. Normal adult duration is 120–200 ms.","PR interval ကို P wave စတဲ့နေရာကနေ QRS စတဲ့နေရာအထိ တိုင်းတာတယ်။ ပုံမှန်အားဖြင့် 0.12–0.20 seconds ဖြစ်တယ်။","A prolonged PR interval may indicate first-degree AV block.","Measure the PR interval."],
+["QRS Complex","The QRS complex represents ventricular depolarization. A QRS duration below 120 ms is generally considered narrow.","QRS complex ဟာ နှလုံးအောက်ခန်းတွေရဲ့ လျှပ်စစ်လှုပ်ရှားမှုဖြစ်တယ်။ ပုံမှန်အားဖြင့် 120 ms ထက်နည်းတယ်။","A wide QRS can result from bundle branch block, ventricular rhythm or other causes.","Recognize narrow and wide QRS complexes."],
+["Heart Rate Calculation","For a regular rhythm at 25 mm/s, heart rate = 300 divided by the number of large squares between consecutive R waves. For irregular rhythms, count QRS complexes over a known time interval.","R wave နှစ်ခုကြား အကွက်ကြီးအရေအတွက်နဲ့ 300 ကိုစားရင် ပုံမှန်စည်းချက်မှာ နှလုံးခုန်နှုန်းတွက်နိုင်တယ်။ စည်းချက်မမှန်ရင် သတ်မှတ်ထားတဲ့ အချိန်အတွင်း QRS အရေအတွက်ကို ရေတွက်တယ်။","At 4 large squares between R waves, the rate is approximately 75 bpm.","Calculate heart rate."],
+["Sinus Rhythm","Sinus rhythm usually shows a consistent P wave before every QRS, a consistent PR interval and a regular rhythm. Typical resting adult rate is 60–100 bpm.","ပုံမှန် sinus rhythm မှာ P wave တစ်ခုနောက် QRS တစ်ခုလိုက်တယ်။ PR interval တည်ငြိမ်ပြီး အနားယူနေတဲ့ လူကြီးတွေရဲ့ နှလုံးခုန်နှုန်းဟာ ပုံမှန်အားဖြင့် 60–100 bpm ဖြစ်တယ်။","Assess P waves, PR intervals and regularity together.","Identify sinus rhythm."],
+["Atrial Fibrillation","AF typically shows irregularly irregular R-R intervals and no consistent discrete P waves. Assess haemodynamic stability and stroke risk.","AF မှာ R-R interval တွေဟာ irregularly irregular ဖြစ်တတ်ပြီး ပုံမှန် P wave မတွေ့ရတတ်ဘူး။ လူနာရဲ့ သွေးလည်ပတ်မှုအခြေအနေနဲ့ stroke risk ကိုပါ အကဲဖြတ်ရတယ်။","Do not diagnose AF from irregularity alone; inspect the full tracing.","Recognize the typical ECG pattern of AF."],
+["ST Elevation","ST elevation can indicate acute myocardial injury, but interpretation depends on lead distribution, clinical presentation and appropriate diagnostic criteria. Important mimics exist.","ST elevation တွေ့ရုံနဲ့ heart attack လို့ ချက်ချင်းမဆုံးဖြတ်ရဘူး။ ဘယ် lead တွေမှာဖြစ်တယ်၊ ရင်ဘတ်နာတဲ့ လက္ခဏာရှိမရှိနဲ့ အခြားအကြောင်းရင်းတွေကို တွဲစဉ်းစားရတယ်။","Suspected acute coronary occlusion requires urgent clinical assessment and management.","Understand ST segment interpretation."]
+];
+
+const cxr=[
+["Chest X-ray Introduction","Chest radiography is commonly performed in PA or AP projection. Always check patient identity, projection, rotation, inspiration and exposure before interpretation.","Chest X-ray ဖတ်မယ်ဆိုရင် လူနာအမည်၊ PA လား AP လား၊ လှည့်နေသလား၊ အသက်ရှူသွင်းမှုနဲ့ exposure မှန်မမှန် အရင်စစ်ရတယ်။","AP films can make the heart appear larger than it actually is.","Check image quality before interpreting findings."],
+["Systematic CXR Approach","Use a consistent sequence such as ABCDE: Airway, Breathing, Cardiac/mediastinal silhouette, Diaphragm, Everything else.","X-ray ဖတ်တဲ့အခါ အစီအစဉ်မရှိဘဲ မကြည့်ပါနဲ့။ Airway၊ Breathing၊ Cardiac silhouette၊ Diaphragm နဲ့ Everything else ဆိုပြီး အဆင့်လိုက်စစ်ပါ။","A systematic approach reduces the risk of missing abnormalities.","Apply a structured reading method."],
+["Normal Chest X-ray","Normal lungs are relatively lucent, with vascular markings extending toward the periphery. The trachea is usually central and costophrenic angles are sharp.","ပုံမှန်အဆုတ်မှာ လေကြောင့် အမည်းရောင်ပိုမြင်ရတယ်။ Trachea က အလယ်မှာရှိပြီး costophrenic angle တွေက ချွန်ထက်နေတတ်တယ်။","Compare both lungs and inspect the apices and bases.","Describe normal chest anatomy."],
+["Cardiomegaly","On a properly positioned PA film, a cardiothoracic ratio greater than 50% suggests cardiomegaly. This threshold is unreliable on AP portable films.","PA film မှာ နှလုံးအကျယ်နဲ့ ရင်ဘတ်အကျယ်အချိုး 50% ကျော်ရင် cardiomegaly ဖြစ်နိုင်တယ်။ AP film မှာတော့ ဒီအချိုးကို တိုက်ရိုက်အသုံးမချသင့်ဘူး။","Projection and positioning affect apparent heart size.","Understand cardiothoracic ratio."],
+["Consolidation","Air-space consolidation may appear as increased opacity, sometimes with air bronchograms. Clinical context helps distinguish infection from other causes.","အဆုတ်အတွင်း လေဝင်တဲ့နေရာတွေ အရည်၊ ရောင်ရမ်းမှုတွေနဲ့ ပြည့်လာရင် အဖြူရောင် opacity တွေ ပေါ်လာနိုင်တယ်။ Air bronchogram လည်း တွေ့နိုင်တယ်။","Consolidation is a radiographic pattern, not a specific diagnosis.","Recognize air-space opacity."],
+["Pleural Effusion","Pleural fluid commonly causes blunting of the costophrenic angle and may produce a meniscus sign on an upright chest radiograph.","အဆုတ်နဲ့ ရင်ဘတ်နံရံကြားမှာ အရည်စုလာရင် costophrenic angle ပျောက်သွားတာ၊ meniscus sign တွေ့တာမျိုး ဖြစ်နိုင်တယ်။","Small effusions may be more visible on lateral or ultrasound examination.","Identify common signs of pleural fluid."],
+["Pneumothorax","A pneumothorax may show a visible visceral pleural line with absent peripheral lung markings. Tension pneumothorax is a clinical emergency.","အဆုတ်အပြင်ဘက်မှာ လေဝင်နေရင် visceral pleural line ကို မြင်နိုင်ပြီး အဲဒီမျဉ်းအပြင်ဘက်မှာ lung markings မရှိတော့ဘူး။ Tension pneumothorax က အရေးပေါ်အခြေအနေဖြစ်တယ်။","Do not delay emergency treatment for imaging when tension pneumothorax is clinically suspected.","Recognize pneumothorax."],
+["Pulmonary Edema","Cardiogenic pulmonary edema may show vascular redistribution, interstitial markings, perihilar opacities and sometimes pleural effusions.","နှလုံးကြောင့် အဆုတ်ထဲ ရေဝင်လာတဲ့အခါ သွေးကြောအမှတ်အသားတွေ ပြောင်းလဲလာတာ၊ အလယ်ပိုင်း opacity တွေ ပေါ်လာတာမျိုး တွေ့နိုင်တယ်။","Correlate radiographic findings with symptoms and volume status.","Recognize common edema patterns."],
+["Pulmonary Tuberculosis","Pulmonary TB may show upper-lobe predominant opacities, nodules or cavitation, but appearances vary. A normal chest radiograph does not exclude TB.","TB မှာ အဆုတ်အပေါ်ပိုင်း opacity၊ nodule နဲ့ cavity တွေ တွေ့နိုင်တယ်။ ဒါပေမဲ့ ပုံစံအမျိုးမျိုးရှိပြီး X-ray ပုံမှန်ဖြစ်ရုံနဲ့ TB ကို လုံးဝပယ်လို့မရဘူး။","Microbiological testing is needed to diagnose pulmonary TB.","Know common radiographic patterns of TB."],
+["Lung Mass","A focal pulmonary opacity requires assessment of size, margins, location and comparison with previous imaging. CT and further investigation may be indicated.","အဆုတ်မှာ အကျိတ်ပုံစံ opacity တွေ့ရင် အရွယ်အစား၊ အနားသတ်၊ တည်နေရာနဲ့ အရင် X-ray တွေနဲ့ နှိုင်းယှဉ်ရတယ်။ လိုအပ်ရင် CT နဲ့ ထပ်စစ်ဆေးရတယ်။","A chest X-ray alone cannot reliably determine whether a mass is benign or malignant.","Approach a focal lung lesion."]
+];
+
+const questions={
+ ecg:[
+ ["At standard paper speed, one small horizontal square represents: ",["0.02 s","0.04 s","0.10 s","0.20 s"],1,"At 25 mm/s, one small square is 0.04 seconds."],
+ ["The P wave represents:",["Ventricular depolarization","Atrial depolarization","Ventricular repolarization","AV conduction"],1,"P wave represents atrial depolarization."],
+ ["Normal PR interval in adults is generally:",["60–100 ms","120–200 ms","250–300 ms","Over 300 ms"],1,"Normal PR interval is 120–200 ms."],
+ ["A QRS duration of 150 ms is:",["Narrow","Wide","Always normal","A P wave"],1,"QRS duration above 120 ms is wide."],
+ ["At 4 large squares between R waves, the approximate rate is:",["60 bpm","75 bpm","100 bpm","150 bpm"],1,"300 divided by 4 equals 75 bpm."],
+ ["Normal resting adult heart rate is typically:",["20–40 bpm","40–50 bpm","60–100 bpm","120–180 bpm"],2,"Typical resting adult rate is 60–100 bpm."],
+ ["Atrial fibrillation typically shows:",["Regular rhythm with normal P waves","Irregularly irregular rhythm without consistent P waves","Only tall T waves","Always narrow ST elevation"],1,"AF classically shows irregularly irregular R-R intervals."],
+ ["ECG electrical activity normally starts at:",["AV node","SA node","Purkinje fibres","Left bundle branch"],1,"The SA node is the usual primary pacemaker."],
+ ["Standard ECG gain is usually:",["5 mm/mV","10 mm/mV","20 mm/mV","50 mm/mV"],1,"Standard gain is 10 mm/mV."],
+ ["ST elevation should be interpreted using:",["Only one lead","Clinical context and lead distribution","Heart rate alone","Patient age alone"],1,"ST changes require clinical and anatomical context."]
+ ],
+ cxr:[
+ ["Which projection can magnify the cardiac silhouette?",["PA","AP","Lateral only","None"],1,"AP projection can magnify the apparent heart size."],
+ ["A cardiothoracic ratio over 50% is most useful on:",["PA film","AP portable film","Supine abdominal film","Skull X-ray"],0,"The usual threshold applies to a well-positioned PA film."],
+ ["Blunting of costophrenic angles suggests:",["Pleural effusion","Normal lungs","Rib fracture only","Pneumothorax"],0,"Pleural fluid commonly blunts the costophrenic angle."],
+ ["A pneumothorax may show:",["Absent peripheral lung markings","Enlarged liver","Air bronchograms","Bilateral normal markings"],0,"A pleural line with absent peripheral markings is a classic sign."],
+ ["Which is a systematic CXR approach?",["ABCDE","Only inspect the heart","Only inspect the right lung","Ignore image quality"],0,"A structured approach reduces missed findings."],
+ ["Consolidation can show:",["Air bronchograms","Absent diaphragm always","Only bone opacity","No lung opacity"],0,"Air bronchograms may occur in air-space consolidation."],
+ ["A normal trachea is usually:",["Central","Always left-sided","Always right-sided","Not visible"],0,"The trachea is usually central."],
+ ["Which test helps confirm pulmonary TB?",["Microbiological testing","ECG","Blood pressure","Bone scan"],0,"Microbiological testing is important for TB diagnosis."],
+ ["Tension pneumothorax is:",["An emergency","Always harmless","A chronic condition","A normal variant"],0,"Tension pneumothorax requires immediate emergency assessment."],
+ ["Can a chest X-ray alone reliably distinguish benign from malignant mass?",["Yes, always","No","Only in young adults","Only on AP film"],1,"Further assessment such as CT and tissue diagnosis may be needed."]
+ ]
+};
+
+let completed=JSON.parse(localStorage.getItem("med_done")||"[]");
+let totalScore=Number(localStorage.getItem("med_score")||0);
+let currentCat="ecg",currentLesson=0,quizType="ecg",quizIndex=0,quizScore=0,quizQuestions=[];
+
+function save(){
+ localStorage.setItem("med_done",JSON.stringify(completed));
+ localStorage.setItem("med_score",totalScore);
+ updateStats();
+}
+function updateStats(){
+ document.getElementById("done").textContent=completed.length;
+ document.getElementById("score").textContent=totalScore;
+ document.getElementById("percent").textContent=Math.round(completed.length/20*100)+"%";
+}
+function hideAll(){
+ ["home","category","lesson","quiz","result","progressPage"].forEach(id=>
+ document.getElementById(id).classList.add("hide"));
+}
+function goHome(){hideAll();document.getElementById("home").classList.remove("hide");updateStats()}
+function showCategory(cat){
+ currentCat=cat;hideAll();
+ let data=cat==="ecg"?ecg:cxr;
+ document.getElementById("category").classList.remove("hide");
+ document.getElementById("catTitle").textContent=cat==="ecg"?"❤️ ECG Academy":"🩻 Radiology Academy";
+ document.getElementById("catDesc").textContent=cat==="ecg"?"Electrocardiography: learn the fundamentals step by step.":"Chest X-ray: learn systematic interpretation.";
+ let doneCount=data.filter((x,i)=>completed.includes(cat+i)).length;
+ document.getElementById("catProgress").style.width=doneCount*10+"%";
+ document.getElementById("lessonList").innerHTML=data.map((x,i)=>`
+ <div class="lesson-item" onclick="openLesson(${i})">
+ <div class="lesson-num">${String(i+1).padStart(2,"0")}</div>
+ <div><b>${x[0]}</b><br><small>Learning lesson • ${cat.toUpperCase()}</small></div>
+ <span class="check">${completed.includes(cat+i)?"✓": "›"}</span>
+ </div>`).join("");
+}
+function openLesson(i){
+ currentLesson=i;
+ let x=(currentCat==="ecg"?ecg:cxr)[i];
+ hideAll();document.getElementById("lesson").classList.remove("hide");
+ document.getElementById("lessonTag").textContent=currentCat.toUpperCase()+" • LESSON "+(i+1);
+ document.getElementById("lessonTitle").textContent=x[0];
+ document.getElementById("objective").textContent=x[4];
+ document.getElementById("medical").textContent=x[1];
+ document.getElementById("burmese").textContent=x[2];
+ document.getElementById("pearl").textContent=x[3];
+ document.getElementById("lessonImage").innerHTML=currentCat==="ecg"?ecgDiagram(i):cxrDiagram(i);
+}
+function completeLesson(){
+ let id=currentCat+currentLesson;
+ if(!completed.includes(id)){completed.push(id);save()}
+ backCategory();
+}
+function backCategory(){showCategory(currentCat)}
+function ecgDiagram(i){
+ if(i===0||i===1)return `<div class="wave" style="padding:15px;text-align:center;font-size:55px">❤️</div><p class="burmese">ECG မှာ နှလုံးရဲ့ electrical activity ကို lead မတူတဲ့ ထောင့်တွေကနေ မှတ်တမ်းတင်တယ်။</p>`;
+ let path=i===3?"M0 80 L45 80 L60 70 L75 80 L105 80 L125 80 L140 20 L155 120 L170 80 L220 80 L245 60 L270 80 L320 80": "M0 80 L60 80 L80 65 L100 80 L125 80 L140 15 L155 115 L170 80 L220 80 L245 55 L275 80 L320 80";
+ return `<svg class="wave" viewBox="0 0 320 145" role="img" aria-label="Illustrative ECG waveform">
+ <defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#24503c" stroke-width=".7"/></pattern></defs>
+ <rect width="320" height="145" fill="url(#g)"/>
+ <path d="${path}" stroke="#55efad" stroke-width="2.5" fill="none"/>
+ </svg><p class="burmese">သင်ခန်းစာအတွက် ရှင်းပြထားတဲ့ schematic waveform ဖြစ်တယ်။ Clinical ECG tracing အစစ်မဟုတ်ဘူး။</p>`;
+}
+function cxrDiagram(i){
+ return `<svg class="wave" viewBox="0 0 320 220" role="img" aria-label="Simplified chest anatomy teaching diagram">
+ <rect width="320" height="220" rx="12" fill="#111c29"/>
+ <path d="M160 25 Q115 15 90 50 Q58 90 72 175 Q85 200 137 185 L150 95 Z" fill="#b6c4d1" opacity=".8"/>
+ <path d="M160 25 Q205 15 230 50 Q262 90 248 175 Q235 200 183 185 L170 95 Z" fill="#b6c4d1" opacity=".8"/>
+ <path d="M160 27 L160 185" stroke="#d6e0e9" stroke-width="5"/>
+ <path d="M160 92 Q120 80 115 125 Q120 170 160 168 Q200 170 205 125 Q200 80 160 92" fill="#71869b"/>
+ <path d="M80 70 Q160 48 240 70 M73 95 Q160 75 247 95 M75 122 Q160 103 245 122 M84 150 Q160 134 236 150" stroke="#f2f5f8" stroke-width="2" opacity=".55" fill="none"/>
+ <text x="160" y="210" text-anchor="middle" fill="#b7d2e7" font-size="10">SIMPLIFIED ANATOMY • NOT A REAL X-RAY</text>
+ </svg><p class="burmese">ဒီပုံက anatomy ကို နားလည်ဖို့ ရေးဆွဲထားတဲ့ schematic diagram ဖြစ်တယ်။ လူနာရဲ့ radiograph အစစ်မဟုတ်ဘူး။</p>`;
+}
+function startQuiz(type){
+ quizType=type;quizQuestions=questions[type];quizIndex=0;quizScore=0;
+ hideAll();document.getElementById("quiz").classList.remove("hide");
+ document.getElementById("quizTitle").textContent=type==="ecg"?"❤️ ECG Knowledge Test":"🩻 Radiology Knowledge Test";
+ renderQuestion();
+}
+function practice(){
+ let all=[...questions.ecg.map(q=>[q,"ecg"]),...questions.cxr.map(q=>[q,"cxr"])];
+ all.sort(()=>Math.random()-.5);
+ quizQuestions=all.slice(0,10);
+ quizType="daily";quizIndex=0;quizScore=0;
+ hideAll();document.getElementById("quiz").classList.remove("hide");
+ document.getElementById("quizTitle").textContent="🧠 Daily Challenge";
+ renderQuestion();
+}
+function renderQuestion(){
+ let q=quizType==="daily"?quizQuestions[quizIndex][0]:quizQuestions[quizIndex];
+ document.getElementById("quizCount").textContent=`Question ${quizIndex+1} of ${quizQuestions.length}`;
+ document.getElementById("quizProgress").style.width=(quizIndex/quizQuestions.length*100)+"%";
+ document.getElementById("question").textContent=q[0];
+ document.getElementById("feedback").classList.add("hide");
+ document.getElementById("next").classList.add("hide");
+ document.getElementById("options").innerHTML=q[1].map((a,i)=>
+ `<button class="option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("");
+}
+function answer(i){
+ let q=quizType==="daily"?quizQuestions[quizIndex][0]:quizQuestions[quizIndex];
+ let buttons=document.querySelectorAll(".option");
+ buttons.forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add("correct");if(n===i&&i!==q[2])b.classList.add("wrong")});
+ let f=document.getElementById("feedback");
+ f.classList.remove("hide");
+ f.textContent=(i===q[2]?"✓ Correct! ":"✗ Incorrect. ")+q[3];
+ if(i===q[2])quizScore++;
+ document.getElementById("next").classList.remove("hide");
+ document.getElementById("next").textContent=quizIndex===quizQuestions.length-1?"See Results":"Next Question →";
+}
+function nextQuestion(){
+ quizIndex++;
+ if(quizIndex>=quizQuestions.length){
+ totalScore+=quizScore;save();hideAll();
+ document.getElementById("result").classList.remove("hide");
+ document.getElementById("finalScore").textContent=quizScore+"/"+quizQuestions.length;
+ document.getElementById("finalMessage").textContent=quizScore>=8?"Excellent work! Keep learning.":quizScore>=5?"Good effort. Review the explanations and try again.":"Keep practicing. Revisit the lessons and try again.";
+ }else renderQuestion();
+}
+function showProgress(){
+ hideAll();document.getElementById("progressPage").classList.remove("hide");
+ let e=completed.filter(x=>x.startsWith("ecg")).length;
+ let c=completed.filter(x=>x.startsWith("cxr")).length;
+ document.getElementById("ecgProgressText").textContent=e+" / 10 lessons completed";
+ document.getElementById("cxrProgressText").textContent=c+" / 10 lessons completed";
+ document.getElementById("ecgProgressBar").style.width=e*10+"%";
+ document.getElementById("cxrProgressBar").style.width=c*10+"%";
+ document.getElementById("totalScore").textContent="Total quiz points: "+totalScore;
+}
+function resetProgress(){
+ if(confirm("Reset all learning progress and quiz points?")){
+ completed=[];totalScore=0;save();showProgress();
+ }
+}
+updateStats();
+</script>
+</body>
+</html>
